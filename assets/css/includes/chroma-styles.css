@@ -1,0 +1,196 @@
+/*
+ * Alabaster BG High Contrast — Chroma syntax mapping
+ * -------------------------------------------------------------
+ * Alabaster's BG variants keep most code glyphs near-black and
+ * communicate syntax roles with soft “highlighter” backgrounds:
+ *   comments  -> pale yellow
+ *   strings   -> pale green
+ *   defs      -> pale blue
+ *   numbers   -> purple
+ */
+
+/* Background */
+.chroma {
+    color: #010409;
+    background-color: transparent;
+}
+
+/* Error */
+.chroma .err {
+    color: #86061d;
+    background-color: #fff0ee;
+}
+
+/* LineHighlight */
+.chroma .hl {
+    background-color: #f5f5f5;
+}
+
+/* LineNumbersTable / LineNumbers */
+.chroma .lnt,
+.chroma .ln {
+    color: #454c54;
+}
+
+/* Keywords: stay near-black, like the editor's default foreground. */
+.chroma .k,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr {
+    color: #010409;
+}
+
+/* KeywordConstant (true / false / null) and type keywords. */
+.chroma .kc,
+.chroma .kt {
+    color: #7a3e9d;
+}
+
+/* Names */
+.chroma .n {
+    color: #010409;
+}
+.chroma .na {
+    color: #010409;
+}
+.chroma .nb,
+.chroma .bp,
+.chroma .nl,
+.chroma .nx {
+    color: #010409;
+}
+.chroma .nc,
+.chroma .nn,
+.chroma .nt {
+    color: #000000;
+    background-color: #dbf1ff;
+}
+.chroma .no {
+    color: #7a3e9d;
+}
+.chroma .nd {
+    color: #000000;
+    background-color: #dbf1ff;
+}
+.chroma .ni,
+.chroma .ne {
+    color: #7a3e9d;
+}
+.chroma .nf,
+.chroma .fm {
+    color: #000000;
+    background-color: #dbf1ff;
+}
+.chroma .py {
+    color: #010409;
+}
+.chroma .nv,
+.chroma .vc,
+.chroma .vg,
+.chroma .vi,
+.chroma .vm {
+    color: #010409;
+}
+
+/* Literals */
+.chroma .l,
+.chroma .ld {
+    color: #000000;
+    background-color: #f1fadf;
+}
+
+/* Strings */
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .s1 {
+    color: #000000;
+    background-color: #f1fadf;
+}
+
+/* StringSymbol / special strings */
+.chroma .ss {
+    color: #000000;
+    background-color: #dbecb6;
+}
+
+/* StringRegex */
+.chroma .sr {
+    color: #7a3e9d;
+}
+
+/* Numbers */
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo {
+    color: #7a3e9d;
+}
+
+/* Operators / punctuation */
+.chroma .o,
+.chroma .ow,
+.chroma .p {
+    color: rgb(1 4 9 / 0.9);
+}
+
+/* Comments */
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf {
+    color: #000000;
+    background-color: #fffabc;
+}
+
+/* Generic tokens (diff views, etc.) */
+.chroma .gd {
+    color: #86061d;
+    background-color: #fff0ee;
+}
+.chroma .gi {
+    color: #024c1a;
+    background-color: #d2fedb;
+}
+.chroma .ge {
+    font-style: italic;
+}
+.chroma .gs {
+    font-weight: bold;
+}
+.chroma .gh {
+    color: #023b95;
+}
+.chroma .gu {
+    color: #603700;
+}
+.chroma .gt {
+    color: #86061d;
+}
+.chroma .gp {
+    color: #454c54;
+}
+.chroma .gr {
+    color: #df0c24;
+}
+.chroma .gl {
+    text-decoration: underline;
+}
+.chroma .w {
+    color: inherit;
+}

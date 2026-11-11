@@ -1,3 +1,14 @@
+/*
+ * Alabaster BG High Contrast
+ * Ported from the Zed theme “Alabaster BG High Contrast”
+ * (https://github.com/.../zed-theme-alabaster)
+ *
+ * Core idea: cool blue-grey application chrome (#eff2f5), pure white
+ * content surfaces, near-black ink, dark structural borders and a
+ * saturated blue accent. Syntax colours use Alabaster's signature
+ * pastel token backgrounds rather than coloured glyphs.
+ */
+
 :root {
     --gap: 24px;
     --content-gap: 20px;
@@ -5,19 +16,32 @@
     --main-width: 720px;
     --header-height: 44px;
     --footer-height: 70px;
-    --radius: 8px;
-    --theme: rgb(255, 255, 255);
-    --entry: rgb(255, 255, 255);
-    --primary: rgb(30, 30, 30);
-    --secondary: rgb(108, 108, 108);
-    --tertiary: rgb(214, 214, 214);
-    --gray: rgb(165, 165, 165);
-    --content: rgb(30, 30, 30);
-    --code-block-bg: rgb(28, 29, 33);
-    --code-bg: rgb(245, 245, 245);
-    --border: rgb(238, 238, 238);
-    --darkcolor: #6a7ba2;
-    --lightcolor: #cbd1de;
+    --radius: 4px;
+
+    /* Alabaster BG High Contrast palette */
+    --theme: #eff2f5;          /* surface.background / status bar */
+    --entry: #ffffff;          /* editor.background / elevated surface */
+    --primary: #010409;        /* text */
+    --secondary: #454c54;      /* text.muted / borders */
+    --tertiary: #dbe2e8;       /* element.background, softened */
+    --gray: #59636e;           /* text.disabled / hints */
+    --content: #010409;        /* editor.foreground */
+    --code-block-bg: #ffffff;
+    --code-bg: #e0e6eb;        /* element.background */
+    --border: #cfd7de;         /* quiet separators */
+    --border-strong: #454c54;  /* high-contrast structural lines */
+    --accent: #006edb;         /* accent blue */
+    --accent-strong: #023b95;  /* text.accent */
+    --accent-soft: #dbe7f5;
+    --selection: rgb(0 110 219 / 0.22);
+    --syntax-comment-bg: #fffabc;
+    --syntax-string-bg: #f1fadf;
+    --syntax-string-special-bg: #dbecb6;
+    --syntax-definition-bg: #dbf1ff;
+    --syntax-number: #7a3e9d;
+    --darkcolor: #023b95;
+    --lightcolor: #dbe7f5;
+
     --semibold: 500;
     --homesize: 16px;
     --textsize: 18px;
@@ -25,11 +49,15 @@
     --entrysize: 15px;
     --headersize: 16px;
     --footersize: 13px;
-    --lineheight: 1.45;
+    --lineheight: 1.6;
     --lineclamp: 8;
     --marginleft: 26px;
 }
 
+/*
+ * The site is intentionally light-only (matching the chosen Zed variant),
+ * but keep a dark fallback for the OS-level prefers-color-scheme path.
+ */
 .dark {
     --theme: rgb(29, 30, 32);
     --entry: rgb(46, 46, 51);
@@ -40,10 +68,21 @@
     --code-block-bg: rgb(46, 46, 51);
     --code-bg: rgb(55, 56, 62);
     --border: rgb(51, 51, 51);
+    --border-strong: rgb(84, 84, 88);
+    --accent: #6cb6ff;
+    --accent-strong: #8ecbff;
+    --accent-soft: rgb(55, 56, 62);
+    --selection: rgb(108 182 255 / 0.25);
+    --darkcolor: #6cb6ff;
+    --lightcolor: #414348;
 }
 
+/*
+ * PaperMod paints .list pages with --code-bg. In Alabaster the app chrome
+ * stays blue-grey, so keep list pages on the canvas colour instead.
+ */
 .list {
-    background: var(--code-bg);
+    background: var(--theme);
 }
 
 .dark.list {

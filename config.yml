@@ -76,6 +76,8 @@ params:
 
     assets:
         disableScrollBarStyle: true
+        theme_color: "#eff2f5"
+        msapplication_TileColor: "#eff2f5"
     cover:
         hiddenInList: false
         hiddenInSingle: true
@@ -90,7 +92,9 @@ markup:
             unsafe: true
     highlight:
         guessSyntax: true
-        style: autumn
+        # Use class-based Chroma output so the Alabaster palette in
+        # assets/css/includes/chroma-styles.css is applied.
+        noClasses: false
     tableOfContents:
         endLevel: 2
         ordered: false

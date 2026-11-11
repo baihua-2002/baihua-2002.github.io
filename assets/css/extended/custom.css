@@ -1,104 +1,538 @@
 /* ============================================================
-   Claude 风格定制：浅黄书页底色 + 衬线字体
-   加载顺序：core → common → extended（本文件最后加载，优先生效）
+   Alabaster BG High Contrast — blog theme
+   ------------------------------------------------------------
+   Ported from the Zed theme “Alabaster BG High Contrast”
+   (theme originally by Nikita Prokopov).
+
+   Visual language:
+   - cool blue-grey application chrome (#eff2f5)
+   - pure white content surfaces (#ffffff)
+   - near-black ink (#010409) and dark structural borders (#454c54)
+   - saturated blue accent (#006edb / #023b95)
+   - syntax highlighted with Alabaster's pastel token backgrounds
+   - crisp 4px corners, borders instead of shadows
    ============================================================ */
 
 :root {
-    /* 书页纸色：浅黄米色，卡片稍亮 */
-    --theme: #f5efdf;
-    --entry: #faf6e9;
-    /* 墨色文字 */
-    --primary: #32302a;
-    --secondary: #7c7663;
-    --tertiary: #d8d0b6;
-    --content: #3a382f;
-    /* 代码与边框 */
-    --code-bg: #ece5cf;
-    --border: #e4ddc6;
+    --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+        sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas,
+        "Liberation Mono", monospace;
 }
 
-/* 衬线字体：拉丁字符用 Georgia，中文回退宋体系（macOS/Windows/Linux） */
+/* ---------- Base ---------- */
+
+html {
+    scrollbar-color: rgb(69 76 84 / 0.32) transparent;
+    scrollbar-width: thin;
+}
+
+body {
+    background: var(--theme);
+    color: var(--content);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: var(--selection);
+    color: var(--primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Scrollbars: quiet until hovered, like the editor chrome. */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgb(69 76 84 / 0.28);
+    border: 2px solid var(--theme);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(69 76 84 / 0.5);
+}
+
+/* ---------- Typography ---------- */
+
 body,
 h1, h2, h3, h4, h5, h6,
 .entry-content, .post-content,
 .entry-header, .page-header, .footer,
 .profile .profile_inner {
-    font-family: Georgia, "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+    font-family: var(--font-sans);
 }
 
-/* 代码与键盘按键保持等宽 */
 code, pre, kbd, samp {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-family: var(--font-mono);
 }
 
-/* 文章卡片：书页质感（细边框 + 极轻阴影） */
-.post-entry, .first-entry, .tag-entry {
+.post-title {
+    color: var(--primary);
+    letter-spacing: -0.015em;
+}
+
+.entry-title,
+.entry-title a {
+    color: var(--primary);
+}
+
+.page-header h1,
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.post-content h5,
+.post-content h6 {
+    color: var(--primary);
+}
+
+/* Section headings get a structural rule, echoing editor pane separators. */
+.post-content h2 {
+    padding-bottom: 0.32em;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-content h4,
+.post-content h5 {
+    color: var(--secondary);
+}
+
+.post-content p,
+.entry-content p {
+    line-height: var(--lineheight);
+}
+
+/* List summaries are always a single paragraph; keep them compact. */
+.entry-content p {
+    margin: 0;
+}
+
+/* ---------- Links ---------- */
+
+.post-content a,
+.post-meta a,
+.toc a,
+a[href^="#fn:"],
+a[href^="#fnref:"] {
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgb(2 59 149 / 0.32);
+    box-shadow: none;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.post-content a:hover,
+.post-meta a:hover,
+.toc a:hover,
+a[href^="#fn:"]:hover,
+a[href^="#fnref:"]:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+}
+
+.post-content a code {
+    box-shadow: none;
+    color: var(--accent-strong);
+}
+
+h1:hover .anchor,
+h2:hover .anchor,
+h3:hover .anchor,
+h4:hover .anchor,
+h5:hover .anchor,
+h6:hover .anchor {
+    color: var(--accent);
+    box-shadow: none;
+}
+
+/* ---------- Header / navigation ---------- */
+
+.nav {
+    background: var(--theme);
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.logo a {
+    color: var(--primary);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: color 0.15s ease;
+}
+
+.logo a:hover {
+    color: var(--accent-strong);
+}
+
+.logo a img,
+.logo a svg {
+    border-radius: 3px;
+}
+
+#menu a {
+    color: var(--secondary);
+    font-family: var(--font-sans);
+    transition: color 0.15s ease;
+}
+
+#menu a:hover {
+    color: var(--primary);
+}
+
+#menu .active {
+    border-bottom: 2px solid var(--accent);
+    color: var(--accent-strong);
+    font-weight: var(--semibold);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    background: var(--theme);
+    border-top: 1px solid var(--border-strong);
+    color: var(--secondary);
+}
+
+.footer a {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--accent-strong);
+    border-bottom: 1px solid var(--accent-strong);
+}
+
+/* ---------- Article cards ---------- */
+
+/* Crisp white panes: a border, not a shadow, does the work. */
+.post-entry,
+.first-entry,
+.tag-entry {
     background: var(--entry);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    box-shadow: 0 1px 2px rgb(80 70 40 / 0.06);
+    box-shadow: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.post-entry:hover, .first-entry:hover, .tag-entry:hover {
-    box-shadow: 0 3px 12px rgb(80 70 40 / 0.10);
+.post-entry:hover,
+.first-entry:hover,
+.tag-entry:hover {
+    border-color: var(--border-strong);
+    box-shadow: inset 3px 0 0 var(--accent);
 }
 
-/* 列表摘要排版：单段、行距适中 */
-.entry-content p {
-    margin: 0;
-    line-height: 1.6;
+.post-entry:hover .entry-title,
+.first-entry:hover .entry-title {
+    color: var(--accent-strong);
 }
 
-/* 正文与摘要中的链接：暖赭色 + 柔和下划线 */
-.post-content a, .entry-content a {
-    color: #a2531f;
-    text-decoration: underline;
-    text-decoration-color: rgb(162 83 31 / 0.35);
-    text-underline-offset: 3px;
+.entry-header h2 {
+    color: var(--primary);
 }
 
-.post-content a:hover, .entry-content a:hover {
-    color: #7c3d12;
-    text-decoration-color: #7c3d12;
+.entry-content {
+    color: var(--secondary);
 }
 
-/* 首页按钮：纸面按钮 */
+.entry-footer {
+    color: var(--secondary);
+}
+
+/* ---------- Home profile ---------- */
+
+.profile img {
+    border: 1px solid var(--border-strong);
+}
+
+.profile .profile_inner h1 {
+    letter-spacing: -0.02em;
+}
+
+.profile .profile_inner > span {
+    color: var(--secondary);
+}
+
+.social-icons a {
+    color: var(--primary);
+    transition: color 0.15s ease;
+}
+
+.social-icons a:hover {
+    color: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+
 .button {
-    background: var(--tertiary);
+    background: var(--entry);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--primary);
+    transition: background 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease;
 }
 
 .button:hover {
-    background: #e8dfc4;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
 }
 
-/* 代码块与引用块：书页式细边框 */
-.post-content pre, .highlight pre {
+/* ---------- Images ---------- */
+
+.post-content img,
+.entry-cover img {
     border: 1px solid var(--border);
+    border-radius: 3px;
 }
+
+/* ---------- Code ---------- */
+
+/* Inline code: the element.background chip from Alabaster. */
+.post-content code {
+    margin: auto 3px;
+    padding: 1px 5px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--primary);
+    font-size: 0.82em;
+    line-height: 1.5;
+}
+
+/* Code panes: white editor surface with a strong border. */
+.post-content .highlight:not(table),
+.post-content .highlighttable {
+    background: var(--code-block-bg) !important;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+}
+
+.post-content .highlight:not(table) {
+    overflow: hidden;
+}
+
+.post-content pre code {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--primary);
+    padding: 10px;
+}
+
+.copy-code {
+    background: var(--accent);
+    color: #fff;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 1px 8px;
+}
+
+.copy-code:hover {
+    background: var(--accent-strong);
+}
+
+/* ---------- Blockquote / rules ---------- */
 
 .post-content blockquote {
-    border-left: 3px solid var(--tertiary);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--theme);
+    padding: 12px 18px;
     color: var(--secondary);
     font-style: normal;
 }
 
-/* 表格线用暖色 */
-.post-content table th, .post-content table td {
-    border-color: var(--border);
+.post-content hr {
+    height: 1px;
+    background: var(--border);
+}
+
+/* ---------- Tables ---------- */
+
+.post-content table th,
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
+    border-bottom: 1px solid var(--border);
+}
+
+.post-content table th {
+    background: var(--theme);
+    color: var(--primary);
+    border-bottom: 2px solid var(--border-strong);
+}
+
+/* ---------- Table of contents ---------- */
+
+.toc {
+    background: var(--theme);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+}
+
+.toc .details {
+    color: var(--primary);
+}
+
+.toc li::marker {
+    color: var(--secondary);
+}
+
+.dark .toc {
+    background: var(--entry);
+}
+
+/* ---------- Tags / pagination / post navigation ---------- */
+
+.post-tags a {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    color: var(--secondary);
+    line-height: 30px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    transition: background 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.post-tags a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.paginav {
+    background: var(--theme);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+}
+
+.paginav a {
+    color: var(--secondary);
+}
+
+.paginav a:hover {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+}
+
+.paginav .title {
+    color: var(--secondary);
+}
+
+.pagination a {
+    background: var(--primary);
+    color: var(--entry);
+}
+
+.pagination a:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---------- Taxonomy / search ---------- */
+
+.terms-tags a {
+    background: var(--entry);
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    color: var(--primary);
+    transition: background 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.terms-tags a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+#searchbox input {
+    background: var(--entry);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--primary);
+}
+
+#searchbox input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--selection);
+}
+
+#searchResults li {
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+}
+
+#searchResults .focus {
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+}
+
+/* ---------- Back to top ---------- */
+
+.top-link {
+    background: var(--entry);
+    border: 1px solid var(--border-strong);
+    color: var(--primary);
+}
+
+.top-link:hover {
+    background: var(--accent);
+    color: #fff;
 }
 
 /* ============================================================
-   归档页移动端：月份标签弱化为索引样式，标题保持主体地位
-   （层次靠字号/字重/颜色/缩进表达，不依赖特定字体是否可用）
+   Archive layout
+   ============================================================ */
+
+.archive-year:not(:last-of-type) {
+    border-bottom: 1px solid var(--border);
+}
+
+.archive-year-header {
+    color: var(--primary);
+}
+
+.archive-entry-title a {
+    color: var(--primary);
+}
+
+.archive-count,
+.archive-meta {
+    color: var(--secondary);
+}
+
+/* ============================================================
+   Archive on mobile: month labels become an index,
+   the article titles stay visually dominant.
    ============================================================ */
 @media screen and (max-width: 768px) {
-    /* 月份组：左侧书页式细线，形成视觉分组 */
     .archive-month {
         padding: 4px 0 4px 14px;
         border-left: 2px solid var(--tertiary);
     }
 
-    /* 月份标签：小号、次要色、加字距，仅作索引 */
     .archive-month-header,
     .archive-month-header .archive-header-link {
         width: auto;
@@ -110,7 +544,6 @@ code, pre, kbd, samp {
         color: var(--secondary);
     }
 
-    /* 文章标题：加大字重与行高，保持墨色主体地位 */
     .archive-entry {
         margin: 6px 0;
         padding: 2px 0;
