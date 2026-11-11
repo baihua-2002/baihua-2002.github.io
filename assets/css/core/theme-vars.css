@@ -16,7 +16,7 @@
     --main-width: 720px;
     --header-height: 44px;
     --footer-height: 70px;
-    --radius: 4px;
+    --radius: 0px;
 
     /* Alabaster BG High Contrast palette */
     --theme: #eff2f5;          /* surface.background / status bar */

@@ -10,13 +10,13 @@
    - near-black ink (#010409) and dark structural borders (#454c54)
    - saturated blue accent (#006edb / #023b95)
    - syntax highlighted with Alabaster's pastel token backgrounds
-   - crisp 4px corners, borders instead of shadows
+   - crisp square corners, borders instead of shadows
    ============================================================ */
 
 :root {
-    --font-sans: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont,
-        "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
-        sans-serif;
+    --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype",
+        "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC",
+        "Noto Serif CJK SC", "SimSun", serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas,
         "Liberation Mono", monospace;
 }
@@ -31,7 +31,7 @@ html {
 body {
     background: var(--theme);
     color: var(--content);
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     font-feature-settings: "kern" 1;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -60,7 +60,7 @@ body {
 ::-webkit-scrollbar-thumb {
     background: rgb(69 76 84 / 0.28);
     border: 2px solid var(--theme);
-    border-radius: 6px;
+    border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -74,7 +74,7 @@ h1, h2, h3, h4, h5, h6,
 .entry-content, .post-content,
 .entry-header, .page-header, .footer,
 .profile .profile_inner {
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
 }
 
 code, pre, kbd, samp {
@@ -182,12 +182,12 @@ h6:hover .anchor {
 
 .logo a img,
 .logo a svg {
-    border-radius: 3px;
+    border-radius: 0;
 }
 
 #menu a {
     color: var(--secondary);
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     transition: color 0.15s ease;
 }
 
@@ -260,6 +260,7 @@ h6:hover .anchor {
 
 .profile img {
     border: 1px solid var(--border-strong);
+    border-radius: 0;
 }
 
 .profile .profile_inner h1 {
@@ -301,7 +302,7 @@ h6:hover .anchor {
 .post-content img,
 .entry-cover img {
     border: 1px solid var(--border);
-    border-radius: 3px;
+    border-radius: 0;
 }
 
 /* ---------- Code ---------- */
@@ -312,7 +313,7 @@ h6:hover .anchor {
     padding: 1px 5px;
     background: var(--code-bg);
     border: 1px solid var(--border);
-    border-radius: 3px;
+    border-radius: 0;
     color: var(--primary);
     font-size: 0.82em;
     line-height: 1.5;
@@ -341,7 +342,7 @@ h6:hover .anchor {
 .copy-code {
     background: var(--accent);
     color: #fff;
-    border-radius: 3px;
+    border-radius: 0;
     font-family: var(--font-mono);
     font-size: 12px;
     padding: 1px 8px;
@@ -355,7 +356,7 @@ h6:hover .anchor {
 
 .post-content blockquote {
     border-inline-start: 4px solid var(--accent);
-    border-radius: 0 var(--radius) var(--radius) 0;
+    border-radius: 0;
     background: var(--theme);
     padding: 12px 18px;
     color: var(--secondary);
@@ -405,10 +406,9 @@ h6:hover .anchor {
 .post-tags a {
     background: transparent;
     border: 1px solid var(--border-strong);
-    border-radius: 3px;
+    border-radius: 0;
     color: var(--secondary);
     line-height: 30px;
-    font-family: var(--font-mono);
     font-size: 13px;
     transition: background 0.15s ease, border-color 0.15s ease,
         color 0.15s ease;
@@ -442,6 +442,7 @@ h6:hover .anchor {
 .pagination a {
     background: var(--primary);
     color: var(--entry);
+    border-radius: 0;
 }
 
 .pagination a:hover {
@@ -454,7 +455,7 @@ h6:hover .anchor {
 .terms-tags a {
     background: var(--entry);
     border: 1px solid var(--border-strong);
-    border-radius: 3px;
+    border-radius: 0;
     color: var(--primary);
     transition: background 0.15s ease, border-color 0.15s ease,
         color 0.15s ease;
@@ -494,6 +495,7 @@ h6:hover .anchor {
 .top-link {
     background: var(--entry);
     border: 1px solid var(--border-strong);
+    border-radius: 0;
     color: var(--primary);
 }
 
